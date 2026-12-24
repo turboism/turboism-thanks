@@ -6,7 +6,7 @@ import { formatGitHubStars, loadGitHubStars } from './github-stars.mjs';
 import { attachMenu } from './menu.mjs';
 import { attachQQ, qqMarkup } from './qq.mjs';
 export type BrandLocale = 'en' | 'zh' | 'ja' | 'ko';
-export type BrandSite = 'home' | 'features' | 'docs' | 'sdk' | 'plugins' | 'learn' | 'sponsor' | 'thanks' | 'download' | 'about';
+export type BrandSite = 'home' | 'features' | 'docs' | 'sdk' | 'plugins' | 'sponsor' | 'thanks' | 'download' | 'about';
 const BRAND_HOME_HREF = 'https://turboism.dev/';
 const CONTACT_EMAIL = 'contact@turboism.dev';
 const CONTACT_EMAIL_HREF = `mailto:${CONTACT_EMAIL}`;
