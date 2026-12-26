@@ -22,7 +22,7 @@ try {
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(()=>{document.addEventListener('click',event=>{if(event.target.closest?.('[data-qq-trigger],[data-qq-launch]'))event.preventDefault();},true);});
   await context.addCookies([{name:'turboism-language',value:'zh',url:publicOrigin+'/'},{name:'turboism-language',value:'en',domain:'.turboism.dev',path:'/',secure:true},{name:'language-test-unrelated',value:'keep',url:publicOrigin+'/'}]);
-  const response=await page.goto(publicOrigin+routePath,{waitUntil:'networkidle',timeout:45000});assert.equal(response.status(),200);
+  const response=await page.goto(publicOrigin+routePath,{waitUntil:'domcontentloaded',timeout:45000});assert.equal(response.status(),200);
   const header=page.locator('header.tb-header').first();await header.waitFor();
   const sdk=routePath.includes('/sdk/');
   for(const locale of ['ko','zh','en','ja','ko']){
@@ -43,7 +43,7 @@ try {
    if(site==='learn'){assert.equal(new URL(page.url()).searchParams.get('lang'),locale);assert.equal(new URL(page.url()).searchParams.get('layout'),'A');}
    const menu=header.locator('.tb-menu');if(await menu.evaluate(node=>node.open))await menu.locator('summary').click();
   }
-  await page.reload({waitUntil:'networkidle'});
+  await page.reload({waitUntil:'domcontentloaded'});
   await page.waitForFunction(sdk=>sdk?document.querySelector('[data-turboism-nav]')?.getAttribute('lang')==='ko':document.documentElement.lang==='ko',sdk);
   if(site==='docs'&&routePath.includes('/use/')){assert.equal(await page.locator('[data-language-fallback=en]').count(),1);assert.match(await page.locator('[data-language-fallback=en]').textContent(),/영어/);}
   assert.deepEqual(errors,[]);
