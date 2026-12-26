@@ -643,11 +643,20 @@ function shuffleArray<T>(items: readonly T[]): T[] {
 export default function HomePage() {
   const [language, setLanguage] = useState<BrandLocale>('en');
   useEffect(() => {
-    const stored = readLanguagePreference();
-    if (stored) {
-      const timer = setTimeout(() => setLanguage(stored), 0);
-      return () => clearTimeout(timer);
-    }
+    const syncLanguage = () => {
+      const stored = readLanguagePreference();
+      if (stored) setLanguage(stored);
+    };
+    const timer = setTimeout(syncLanguage, 0);
+    window.addEventListener('turboism:language', syncLanguage);
+    window.addEventListener('storage', syncLanguage);
+    window.addEventListener('pageshow', syncLanguage);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('turboism:language', syncLanguage);
+      window.removeEventListener('storage', syncLanguage);
+      window.removeEventListener('pageshow', syncLanguage);
+    };
   }, []);
 
   const [contributors, setContributors] = useState<FloatingNode[]>([]);
